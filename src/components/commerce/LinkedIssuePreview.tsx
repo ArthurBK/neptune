@@ -35,7 +35,7 @@ export async function LinkedIssuePreview({ handle }: { handle: string }) {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12 lg:px-16 text-center">
         <Link
           href={`/newsstand/${handle}`}
-          className="block mx-auto mb-4 text-center font-serif text-3xl md:text-4xl text-[#1A1A1A] uppercase tracking-[0.02em] transition-colors hover:text-black"
+          className="block mx-auto mb-4 whitespace-nowrap text-center font-serif text-[length:min(6vw,1.875rem)] md:text-4xl text-[#1A1A1A] uppercase tracking-[0.02em] transition-colors hover:text-black"
         >
           Read the full issue
         </Link>

@@ -107,7 +107,7 @@ export function ArticleCard({
                 </p>
               )}
               <Link href={articleHref} className="block w-full text-left">
-                <h3 className={`font-serif text-[#1A1A1A] group-hover:underline line-clamp-3 ${horizontalTitleClass}`}>
+                <h3 className={`font-article-title text-[#1A1A1A] group-hover:underline line-clamp-3 ${horizontalTitleClass}`}>
                   {displayTitle}
                 </h3>
               </Link>
@@ -158,7 +158,7 @@ export function ArticleCard({
             </p>
           )}
           <Link href={articleHref}>
-            <h3 className={`font-serif text-[#1A1A1A] group-hover:underline line-clamp-2 ${titleSizeClass}`}>
+            <h3 className={`font-article-title text-[#1A1A1A] group-hover:underline line-clamp-2 ${titleSizeClass}`}>
               {displayTitle}
             </h3>
           </Link>
@@ -209,7 +209,7 @@ export function ArticleCard({
           )}
           <Link href={articleHref}>
             <h3
-              className={`font-serif text-[#1A1A1A] group-hover:underline line-clamp-2 ${titleSizeClass}`}
+              className={`font-article-title text-[#1A1A1A] group-hover:underline line-clamp-2 ${titleSizeClass}`}
             >
               {displayTitle}
             </h3>

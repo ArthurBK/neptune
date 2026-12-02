@@ -210,7 +210,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                             </div>
                           )}
                           <div className="min-w-0 flex-1">
-                            <p className="truncate font-serif text-[#1A1A1A]">
+                            <p className="truncate font-article-title text-[#1A1A1A]">
                               {a.title}
                             </p>
                             <p className="text-xs text-[#6B6B6B]">

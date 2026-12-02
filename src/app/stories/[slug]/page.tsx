@@ -87,7 +87,7 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
             </p>
           )}
           <h1
-            className={`mx-auto max-w-3xl whitespace-pre-line leading-tight tracking-tight ${typography.fontFamilyClass} ${typography.titleSizeClass}`}
+            className={`mx-auto max-w-3xl whitespace-pre-line leading-tight tracking-tight font-article-title ${typography.titleSizeClass}`}
             style={{ color: typography.titleColor ?? '#000000' }}
           >
             {article.title}

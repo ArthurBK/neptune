@@ -275,7 +275,7 @@ export const article = defineType({
         }),
         defineField({
           name: 'fontFamily',
-          title: 'Font family',
+          title: 'Body font family',
           type: 'string',
           options: { list: TEXT_STYLE_FONT_FAMILIES },
           initialValue: 'serif',

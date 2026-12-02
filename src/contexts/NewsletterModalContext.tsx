@@ -167,8 +167,8 @@ function NewsletterModalInner({ children, autoOpen }: { children: ReactNode; aut
                 height={760}
                 className="h-auto w-[55%] max-w-[12rem]"
               />
-              <span className="font-newsletter text-3xl font-normal leading-none md:text-4xl">
-                newsletter
+              <span className="font-article-title text-3xl font-normal leading-none md:text-4xl">
+                Newsletter
               </span>
             </h2>
 

@@ -784,7 +784,7 @@ function ArticleSplitContent({
             </StoriesPageLink>
           )}
           <Link href={href} className="group">
-            <h2 className="max-w-full whitespace-pre-line break-words font-serif text-2xl font-bold leading-[0.98] md:leading-[1.22] tracking-wide text-black group-hover:opacity-80 group-hover:underline underline-offset-4 transition-opacity sm:text-3xl md:text-4xl max-lg:landscape:text-xl max-lg:landscape:leading-tight [-webkit-text-size-adjust:100%] [text-size-adjust:100%]">
+            <h2 className="max-w-full whitespace-pre-line break-words font-article-title text-2xl font-bold leading-[0.98] md:leading-[1.22] tracking-wide text-black group-hover:opacity-80 group-hover:underline underline-offset-4 transition-opacity sm:text-3xl md:text-4xl max-lg:landscape:text-xl max-lg:landscape:leading-tight [-webkit-text-size-adjust:100%] [text-size-adjust:100%]">
               {title}
             </h2>
           </Link>
@@ -930,7 +930,7 @@ function HomeArticleTile({
         </div>
         <Link href={href} className="block min-w-0">
           <h2
-            className={`max-w-full break-words font-serif font-bold leading-tight text-black underline-offset-4 transition-opacity group-hover:underline ${
+            className={`max-w-full break-words font-article-title font-bold leading-tight text-black underline-offset-4 transition-opacity group-hover:underline ${
               isHero
                 ? 'line-clamp-2 text-[11px] sm:text-xs md:text-base lg:text-lg'
                 : 'line-clamp-3 text-[9px] sm:text-[11px] md:text-base lg:text-lg'
