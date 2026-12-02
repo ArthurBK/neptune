@@ -13,6 +13,7 @@ import { NewsstandCta } from '@/components/shared/NewsstandCta'
 import {
   PageIntroText,
   hasPortableTextContent,
+  portableTextToPlainText,
   type PageIntroPortableText,
 } from '@/components/shared/PageIntroText'
 
@@ -53,6 +54,8 @@ export default async function StoriesPage() {
   )
   const introText = hasPortableTextContent(storiesPage?.introText) ? storiesPage.introText : null
   const legacyIntroText = !introText ? storiesPage?.description?.trim() : null
+  const introLabel = introText ? portableTextToPlainText(introText) : legacyIntroText
+  const isStoriesHeading = introLabel?.toUpperCase() === 'STORIES'
 
   return (
     <main>
@@ -69,7 +72,9 @@ export default async function StoriesPage() {
         )}
 
         {(introText || legacyIntroText) && (
-          <section className="mb-8 md:mb-12 text-center">
+          <section
+            className={`mb-8 text-center md:mb-12 ${isStoriesHeading ? 'font-article-title [&_*]:[font-family:inherit]!' : ''}`}
+          >
             {introText ? (
               <PageIntroText value={introText} />
             ) : (

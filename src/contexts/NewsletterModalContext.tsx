@@ -167,12 +167,12 @@ function NewsletterModalInner({ children, autoOpen }: { children: ReactNode; aut
                 height={760}
                 className="h-auto w-[55%] max-w-[12rem]"
               />
-              <span className="font-article-title text-3xl font-normal leading-none md:text-4xl">
+              <span className="font-article-title text-2xl font-normal leading-none md:text-3xl">
                 Newsletter
               </span>
             </h2>
 
-            <p className="mt-8 text-base md:text-lg font-header font-normal uppercase text-black text-center">
+            <p className="mt-8 text-base md:text-lg font-futura font-medium uppercase text-black text-center">
               Enter your email:
             </p>
 
@@ -204,7 +204,7 @@ function NewsletterModalInner({ children, autoOpen }: { children: ReactNode; aut
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="mt-8 block mx-auto cursor-pointer bg-transparent font-header font-bold text-lg uppercase text-black transition-colors hover:underline disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="primary-button mx-auto mt-8 block"
                 >
                   {status === 'loading' ? 'Subscribing…' : 'Subscribe now'}
                 </button>

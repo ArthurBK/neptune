@@ -154,7 +154,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-5 flex w-full items-center justify-center px-6 py-2.5 font-futura text-sm font-normal tracking-[0.2em] uppercase text-[#1A1A1A] transition-colors hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60"
+        className="primary-button mx-auto mt-5 block"
       >
         {isSubmitting ? "Sending..." : "Send"}
       </button>

@@ -693,7 +693,7 @@ function NewsletterSectionContent({
             <button
               type="button"
               onClick={openModal}
-              className="cursor-pointer mt-5 w-fit mx-auto bg-black text-white font-futura text-sm md:text-base tracking-[0.18em] uppercase px-5 py-2.5 transition-colors hover:bg-[#1f1f1f]"
+              className="primary-button mx-auto mt-5"
             >
               Subscribe now
             </button>
