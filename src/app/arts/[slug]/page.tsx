@@ -85,7 +85,7 @@ export default async function ArtsArticlePage({ params }: ArticlePageProps) {
         {/* Hero — title above (black), image below */}
         <header className="px-6 md:px-12 lg:px-16 pt-8 md:pt-10 pb-8 md:pb-10 text-center text-black">
           {article.subcategory && (
-            <p className="mb-3 font-header text-[length:calc(var(--text-xs)+1pt)] font-bold uppercase tracking-[-0.03em] text-(--neptune-logo-red)">
+            <p className="mb-3 font-futura text-[length:calc(var(--text-xs)+1pt)] font-medium uppercase tracking-[-0.03em] text-black">
               {article.subcategory}
             </p>
           )}

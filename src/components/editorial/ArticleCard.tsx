@@ -102,7 +102,7 @@ export function ArticleCard({
           <div className="min-w-0 flex-1 flex items-center">
             <div className="w-full max-w-[440px] text-left">
               {subcategory && (
-                <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-header font-bold text-(--neptune-logo-red) mb-1">
+                <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-black mb-1">
                   {subcategory}
                 </p>
               )}
@@ -153,7 +153,7 @@ export function ArticleCard({
         </Link>
         <div className="mt-2 lg:shrink-0">
           {subcategory && (
-            <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-header font-bold text-(--neptune-logo-red) mb-1">
+            <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-black mb-1">
               {subcategory}
             </p>
           )}
@@ -202,7 +202,7 @@ export function ArticleCard({
         <div className={isCompact ? 'mt-3' : 'mt-4'}>
           {subcategory && (
             <p
-              className={`tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-header font-bold text-(--neptune-logo-red) mb-1`}
+              className={`tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-black mb-1`}
             >
               {subcategory}
             </p>
