@@ -778,7 +778,7 @@ function ArticleSplitContent({
         <div className="flex-none md:flex-1 min-w-0 flex flex-col items-center md:items-start text-center md:text-left justify-start md:justify-center px-4 md:px-10 lg:px-16 pt-2 pb-1 md:py-12">
           {categoryHref && (
             <StoriesPageLink
-              className="font-header font-extrabold text-[12px] tracking-[0.25em] uppercase text-[color:var(--neptune-logo-red)] hover:underline underline-offset-2 transition-colors mb-0"
+              className="font-header font-bold text-[length:calc(12px+1pt)] tracking-[-0.03em] uppercase text-[color:var(--neptune-logo-red)] hover:underline underline-offset-2 transition-colors mb-0"
             >
               {categoryLabel ?? 'Cover Story'}
             </StoriesPageLink>
@@ -922,7 +922,7 @@ function HomeArticleTile({
         <div className="min-h-[11px] min-w-0 sm:min-h-[12px] md:min-h-[14px]">
           {article.subcategory ? (
             <StoriesPageLink
-              className="block truncate font-header text-[7px] font-extrabold uppercase text-[color:var(--neptune-logo-red)] underline-offset-2 hover:underline sm:text-[8px] md:text-[9px]"
+              className="block truncate font-header text-[length:calc(7px+1pt)] font-bold tracking-[-0.03em] uppercase text-[color:var(--neptune-logo-red)] underline-offset-2 hover:underline sm:text-[length:calc(8px+1pt)] md:text-[length:calc(9px+1pt)]"
             >
               {article.subcategory}
             </StoriesPageLink>
