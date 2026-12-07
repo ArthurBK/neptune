@@ -789,7 +789,7 @@ function ArticleSplitContent({
             </h2>
           </Link>
           {subtitle && (
-            <p className="mt-0 text-sm md:text-lg text-black">
+            <p className="mt-0 text-[length:calc(var(--text-sm)-1pt)]/[var(--text-sm--line-height)] text-black md:text-[length:calc(var(--text-lg)-1pt)]/[var(--text-lg--line-height)]">
               by{' '}
               {subtitleHref ? (
                 <Link

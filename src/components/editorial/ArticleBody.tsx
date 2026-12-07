@@ -228,6 +228,14 @@ function createComponents(
       },
     },
     types: {
+      articleOpeningLetter: ({ value }) => (
+        <span
+          className="font-article-title text-[2em] leading-[0]"
+          style={{ color: normalizeHexColor(value.color) }}
+        >
+          {value.text}
+        </span>
+      ),
       pteImageBlock: ({ value }) => {
         if (!value?.image) return null
         const layout = (value.layout as string) ?? 'full'
@@ -500,11 +508,42 @@ export function ArticleBody({
 }: ArticleBodyProps) {
   const isFirstParagraph = { current: true }
   if (!value || !Array.isArray(value)) return null
+
+  const firstParagraph = value.findIndex((block) =>
+    block?._type === 'block' &&
+    baseTextStyle(block.style) === 'normal' &&
+    !block.listItem &&
+    block.children?.some((child: { text?: string }) => /\p{L}/u.test(child.text ?? '')),
+  )
+  const body = value.map((block, index) => {
+    if (index !== firstParagraph) return block
+
+    const firstSpan = block.children.findIndex((child: { text?: string }) =>
+      /\p{L}/u.test(child.text ?? ''),
+    )
+    const span = block.children[firstSpan]
+    const opening = span.text.match(/^[\s\S]*?\p{L}/u)[0]
+    const remainingText = span.text.slice(opening.length)
+    const color = block.markDefs?.find((mark: { _key: string; _type: string; textColor?: string }) =>
+      mark._type === 'textStyle' && mark.textColor && span.marks?.includes(mark._key),
+    )?.textColor
+
+    return {
+      ...block,
+      children: [
+        ...block.children.slice(0, firstSpan),
+        { _type: 'articleOpeningLetter', _key: `${span._key}-opening`, text: opening, color },
+        ...(remainingText ? [{ ...span, text: remainingText }] : []),
+        ...block.children.slice(firstSpan + 1),
+      ],
+    }
+  })
+
   return (
     <div className="w-full">
       <article className="overflow-x-visible">
         <PortableText
-          value={value}
+          value={body}
           components={createComponents(isFirstParagraph, {
             fontFamilyClass,
             bodySizeClass,
