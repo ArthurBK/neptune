@@ -37,7 +37,7 @@ export function resolveArticleTypography(typography: ArticleTypography | null | 
     titleSizeClass: TITLE_SIZE_CLASSES[titleSize] ?? TITLE_SIZE_CLASSES.md,
     bodySizeClass: BODY_SIZE_CLASSES[bodySize] ?? BODY_SIZE_CLASSES.md,
     textColor,
-    titleColor: normalizedHexColor(typography?.titleColor) ?? textColor,
+    titleColor: normalizedHexColor(typography?.titleColor) ?? textColor ?? '#000000',
   }
 }
 

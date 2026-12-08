@@ -24,6 +24,7 @@ const TextWrapper = ({
 interface TypographyOptions {
   fontFamilyClass: string
   bodySizeClass: string
+  titleColor: string
   textColor?: string
 }
 
@@ -231,7 +232,7 @@ function createComponents(
       articleOpeningLetter: ({ value }) => (
         <span
           className="font-article-title text-[2em] leading-[0]"
-          style={{ color: normalizeHexColor(value.color) }}
+          style={{ color: typography.titleColor }}
         >
           {value.text}
         </span>
@@ -494,6 +495,7 @@ function createComponents(
 
 interface ArticleBodyProps {
   value: unknown
+  titleColor: string
   fontFamilyClass?: string
   bodySizeClass?: string
   textColor?: string
@@ -502,6 +504,7 @@ interface ArticleBodyProps {
 
 export function ArticleBody({
   value,
+  titleColor,
   fontFamilyClass = 'font-serif',
   bodySizeClass = 'text-[20px] md:text-[22px]',
   textColor,
@@ -524,15 +527,12 @@ export function ArticleBody({
     const span = block.children[firstSpan]
     const opening = span.text.match(/^[\s\S]*?\p{L}/u)[0]
     const remainingText = span.text.slice(opening.length)
-    const color = block.markDefs?.find((mark: { _key: string; _type: string; textColor?: string }) =>
-      mark._type === 'textStyle' && mark.textColor && span.marks?.includes(mark._key),
-    )?.textColor
 
     return {
       ...block,
       children: [
         ...block.children.slice(0, firstSpan),
-        { _type: 'articleOpeningLetter', _key: `${span._key}-opening`, text: opening, color },
+        { _type: 'articleOpeningLetter', _key: `${span._key}-opening`, text: opening },
         ...(remainingText ? [{ ...span, text: remainingText }] : []),
         ...block.children.slice(firstSpan + 1),
       ],
@@ -547,6 +547,7 @@ export function ArticleBody({
           components={createComponents(isFirstParagraph, {
             fontFamilyClass,
             bodySizeClass,
+            titleColor,
             textColor,
           })}
         />

@@ -91,7 +91,7 @@ export default async function TravelArticlePage({ params }: ArticlePageProps) {
           )}
           <h1
             className={`mx-auto max-w-3xl whitespace-pre-line leading-tight tracking-tight font-article-title ${typography.titleSizeClass}`}
-            style={{ color: typography.titleColor ?? '#000000' }}
+            style={{ color: typography.titleColor }}
           >
             {article.title}
           </h1>
@@ -145,6 +145,7 @@ export default async function TravelArticlePage({ params }: ArticlePageProps) {
             value={article.body}
             fontFamilyClass={typography.fontFamilyClass}
             bodySizeClass={typography.bodySizeClass}
+            titleColor={typography.titleColor}
             textColor={typography.textColor}
           />
         </div>
