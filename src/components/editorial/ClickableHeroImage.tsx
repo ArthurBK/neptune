@@ -44,7 +44,7 @@ export function ClickableHeroImage({ src, mobileSrc, alt }: Props) {
               alt={alt}
               fill
               sizes="100vw"
-              className="object-contain"
+              className="object-cover"
               loading="eager"
               fetchPriority="high"
               unoptimized
