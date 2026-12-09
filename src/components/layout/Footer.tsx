@@ -14,7 +14,7 @@ const FOOTER_LINKS = [
 
 export function Footer({ instagramUrl }: { instagramUrl?: string | null }) {
   return (
-    <footer className="bg-white">
+    <footer className="bg-[var(--page-background,white)]">
       <div className="max-w-screen-xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-16">
         <div className="flex flex-col items-center text-center gap-6">
           <nav className="flex flex-col items-center justify-center gap-4 font-futura font-medium text-[13px] tracking-[0.1em] uppercase text-black">

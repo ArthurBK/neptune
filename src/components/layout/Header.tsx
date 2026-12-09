@@ -125,7 +125,7 @@ export function Header({ isHomePage, showShop = true, showStories = true, showCo
     top: 0,
     left: 0,
     right: 0,
-    background: hasTransparentBg ? 'transparent' : '#fff',
+    background: hasTransparentBg ? 'transparent' : 'var(--page-background, #fff)',
     backdropFilter: 'none',
     borderColor: 'transparent',
   }

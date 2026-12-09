@@ -284,7 +284,7 @@ function createComponents(
             ? Math.max(1, Math.round((imageWidth * dimensions.height) / dimensions.width))
             : defaultHeight
         const centeredImageMaxWidth = layout === 'center'
-          ? `calc((100svh - var(--header-height) - 2rem) * ${imageWidth / computedHeight})`
+          ? `calc(72svh * ${dimensions?.width && dimensions?.height ? dimensions.width / dimensions.height : 4 / 3})`
           : undefined
         const imageUrl = urlFor(value.image)
           .width(imageWidth)
