@@ -66,7 +66,7 @@ export default async function GardensArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound()
 
   const coverImageUrl = article.coverImage?.asset
-    ? urlFor(article.coverImage).width(2400).height(1600).quality(90).url()
+    ? urlFor(article.coverImage).ignoreImageParams().width(2400).quality(90).url()
     : null
 
   const relatedArticles = relatedArticlesFromSanity(article.relatedArticles)
@@ -116,10 +116,11 @@ export default async function GardensArticlePage({ params }: ArticlePageProps) {
             )}
           </div>
         </header>
-        {coverImageUrl && (
+        {coverImageUrl && article.coverImage && (
           <>
             <ClickableHeroImage
               src={coverImageUrl}
+              mobileSrc={urlFor(article.coverImage).width(2400).height(1600).quality(90).url()}
               alt={article.coverImage?.alt ?? articleTitleSingleLine(article.title)}
             />
             {hasCaptionContent(article.coverImage?.caption) && (

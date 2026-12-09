@@ -5,10 +5,11 @@ import Image from 'next/image'
 
 type Props = {
   src: string
+  mobileSrc: string
   alt: string
 }
 
-export function ClickableHeroImage({ src, alt }: Props) {
+export function ClickableHeroImage({ src, mobileSrc, alt }: Props) {
   const [open, setOpen] = useState(false)
 
   const close = useCallback(() => setOpen(false), [])
@@ -32,19 +33,23 @@ export function ClickableHeroImage({ src, alt }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A1A1A]"
+        className="mx-auto block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A1A1A] md:w-[calc(100%-2rem)] md:max-w-[min(108svh,1200px)] lg:max-w-[min(128svh,1200px)]"
         aria-label="View image fullscreen"
       >
-        <div className="relative w-full aspect-3/2 bg-[#0a0a0a] lg:aspect-video">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes="100vw"
-            className="object-contain md:object-cover"
-            priority
-            unoptimized
-          />
+        <div className="relative w-full aspect-3/2 max-md:bg-[#0a0a0a] lg:aspect-video">
+          <picture>
+            <source media="(width < 48rem)" srcSet={mobileSrc} />
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes="100vw"
+              className="object-contain"
+              loading="eager"
+              fetchPriority="high"
+              unoptimized
+            />
+          </picture>
         </div>
       </button>
 

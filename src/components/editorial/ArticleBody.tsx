@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { baseTextStyle, blockTextAlignment } from '@/lib/textAlignment'
 import { PortableText, type PortableTextComponents } from 'next-sanity'
 import Image from 'next/image'
@@ -284,7 +285,7 @@ function createComponents(
             ? Math.max(1, Math.round((imageWidth * dimensions.height) / dimensions.width))
             : defaultHeight
         const centeredImageMaxWidth = layout === 'center'
-          ? `calc(72svh * ${dimensions?.width && dimensions?.height ? dimensions.width / dimensions.height : 4 / 3})`
+          ? `calc(72svh * ${dimensions?.width && dimensions?.height ? dimensions.width / dimensions.height : 16 / 10})`
           : undefined
         const imageUrl = urlFor(value.image)
           .width(imageWidth)
@@ -313,13 +314,16 @@ function createComponents(
 
         return (
           <figure className={figureClass} style={{ maxWidth: figureMaxWidth }}>
-            <div className="mx-auto w-full" style={{ maxWidth: centeredImageMaxWidth }}>
+            <div
+              className="mx-auto w-full md:max-w-(--centered-image-max-width)"
+              style={centeredImageMaxWidth ? { '--centered-image-max-width': centeredImageMaxWidth } as CSSProperties : undefined}
+            >
               <ClickableSingleImage
                 src={imageUrl}
                 alt={value.alt ?? ''}
                 fullSrc={fullUrl}
                 sizes={sizes}
-                aspectRatio={aspectRatio ?? (layout === 'center' ? '4 / 3' : null)}
+                aspectRatio={aspectRatio}
               />
             </div>
             {hasCaptionContent(value.caption) && (
