@@ -35,6 +35,9 @@ export function NewsletterPageContent({
   return (
     <main className="flex flex-col">
       <div className="flex flex-col items-center px-6 md:px-12 pt-5 md:pt-6 pb-6 md:pb-8 text-center">
+        <h1 className="mb-4 font-article-title text-2xl leading-tight text-black uppercase md:mb-6 md:text-3xl">
+          Newsletter
+        </h1>
         {richDescription ? (
           <PageIntroText value={richDescription} />
         ) : (
@@ -50,7 +53,7 @@ export function NewsletterPageContent({
           onClick={openModal}
           className="primary-button mx-auto mt-8"
         >
-          Subscribe
+          Subscribe Now
         </button>
       </div>
 
