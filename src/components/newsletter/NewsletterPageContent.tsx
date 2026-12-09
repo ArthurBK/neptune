@@ -48,7 +48,7 @@ export function NewsletterPageContent({
         <button
           type="button"
           onClick={openModal}
-          className="mt-8 w-fit mx-auto cursor-pointer bg-black text-white font-futura text-sm md:text-base tracking-[0.18em] uppercase px-5 py-2.5 transition-colors hover:bg-[#1f1f1f]"
+          className="primary-button mx-auto mt-8"
         >
           Subscribe
         </button>

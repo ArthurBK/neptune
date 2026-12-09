@@ -124,7 +124,7 @@ function NewsletterModalInner({ children, autoOpen }: { children: ReactNode; aut
             ref={dialogRef}
             open
             aria-modal="true"
-            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto bg-[#EBEBEB] px-6 py-6 md:px-12 shadow-xl border-0 m-0"
+            className="relative max-h-[calc(100dvh-2rem)] w-[92%] max-w-[20rem] overflow-y-auto bg-[#EBEBEB] px-6 py-6 sm:w-full sm:max-w-[33rem] md:px-12 shadow-xl border-0 m-0"
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => {
               if (e.key !== 'Escape') e.stopPropagation()
@@ -165,12 +165,16 @@ function NewsletterModalInner({ children, autoOpen }: { children: ReactNode; aut
                 alt="NEPTUNE"
                 width={4647}
                 height={760}
-                className="h-auto w-[55%] max-w-[12rem]"
+                className="h-auto w-1/2 max-w-[11rem]"
               />
               <span className="font-article-title text-2xl font-normal leading-none md:text-3xl">
                 Newsletter
               </span>
             </h2>
+
+            <p className="mt-3 text-center font-futura text-sm text-black">
+              Access great interiors and great conversations!
+            </p>
 
             <p className="mt-8 text-base md:text-lg font-futura font-medium uppercase text-black text-center">
               Enter your email:

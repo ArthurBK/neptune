@@ -107,7 +107,7 @@ export default async function ContributorPage({ params }: ContributorPageProps) 
                 {contributor.role}
               </p>
             )}
-            <h1 className="font-serif font-bold text-3xl md:text-4xl text-[#1A1A1A] tracking-wide text-center">
+            <h1 className="font-article-title font-bold text-3xl md:text-4xl text-[#1A1A1A] tracking-wide text-center">
               {contributor.name}
             </h1>
             {contributor.location && (

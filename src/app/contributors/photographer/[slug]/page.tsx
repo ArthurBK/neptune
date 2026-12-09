@@ -98,7 +98,7 @@ export default async function PhotographerProfilePage({ params }: PageProps) {
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="text-center font-serif text-3xl font-bold tracking-wide text-[#1A1A1A] md:text-4xl">
+            <h1 className="text-center font-article-title text-3xl font-bold tracking-wide text-[#1A1A1A] md:text-4xl">
               {photographer.name}
             </h1>
             {photographer.location && (

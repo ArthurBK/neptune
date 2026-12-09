@@ -294,7 +294,7 @@ export function CartPreview({ isOpen, onClose }: CartPreviewProps) {
                   if (isUpdating) event.preventDefault()
                   else onClose()
                 }}
-                className={`font-header block w-full bg-black py-3 text-center text-sm font-medium uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-80 ${isUpdating ? 'pointer-events-none opacity-50' : ''}`}
+                className={`font-header block w-full bg-black py-3 text-center text-sm font-medium uppercase tracking-widest text-white transition-opacity hover:opacity-80 ${isUpdating ? 'pointer-events-none opacity-50' : ''}`}
               >
                 Checkout
               </Link>

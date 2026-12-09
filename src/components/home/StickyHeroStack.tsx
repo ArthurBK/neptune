@@ -613,7 +613,7 @@ function NewsstandHeroContent({
           <div className="mt-4 md:mt-5">
             <Link
               href="/newsstand"
-              className="inline-block bg-black text-white font-header font-medium text-sm tracking-[0.18em] uppercase px-5 py-2.5 transition-colors hover:bg-[#1f1f1f]"
+              className="inline-block bg-black text-white font-header font-medium text-sm tracking-widest uppercase px-5 py-2.5 transition-colors hover:bg-[#1f1f1f]"
             >
               {cta}
             </Link>
