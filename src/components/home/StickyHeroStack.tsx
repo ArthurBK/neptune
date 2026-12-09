@@ -13,7 +13,6 @@ import { getHeaderVariant } from '@/lib/headerAppearance'
 import { getOptionalTextStyleFontClass } from '@/lib/textStyleFonts'
 import { urlFor } from '@/sanity/lib/image'
 import { NewsstandCta } from '@/components/shared/NewsstandCta'
-import { StoriesPageLink } from '@/components/shared/StoriesPageLink'
 import { NewsstandPhotoHero, type NewsstandPhotoSlide } from './NewsstandPhotoHero'
 
 export interface CarouselArticle {
@@ -739,7 +738,6 @@ function ArticleSplitContent({
   title,
   subtitle,
   subtitleHref,
-  categoryHref,
   categoryLabel,
   href,
   priority = false,
@@ -749,7 +747,6 @@ function ArticleSplitContent({
   title: string
   subtitle?: React.ReactNode
   subtitleHref?: string
-  categoryHref?: string
   categoryLabel?: string | null
   href: string
   priority?: boolean
@@ -776,13 +773,9 @@ function ArticleSplitContent({
         </div>
         {/* On mobile, keep the text directly below the square image. */}
         <div className="flex-none md:flex-1 min-w-0 flex flex-col items-center md:items-start text-center md:text-left justify-start md:justify-center px-4 md:px-10 lg:px-16 pt-2 pb-1 md:py-12">
-          {categoryHref && (
-            <StoriesPageLink
-              className="font-futura font-medium text-[length:calc(12px+1pt)] tracking-[-0.03em] uppercase text-black hover:underline underline-offset-2 transition-colors mb-0"
-            >
-              {categoryLabel ?? 'Cover Story'}
-            </StoriesPageLink>
-          )}
+          <span className="font-futura font-medium text-[length:calc(12px+1pt)] tracking-[-0.03em] uppercase text-black">
+            {categoryLabel ?? 'Cover Story'}
+          </span>
           <Link href={href} className="group">
             <h2 className="max-w-full whitespace-pre-line break-words font-article-title text-2xl font-bold leading-[0.98] md:leading-[1.22] tracking-wide text-black group-hover:opacity-80 group-hover:underline underline-offset-4 transition-opacity sm:text-3xl md:text-4xl max-lg:landscape:text-xl max-lg:landscape:leading-tight [-webkit-text-size-adjust:100%] [text-size-adjust:100%]">
               {title}
@@ -921,11 +914,11 @@ function HomeArticleTile({
       <div className={`shrink-0 pt-1.5 text-center sm:pt-2 ${isHero ? 'md:pt-2' : 'md:pt-3'}`}>
         <div className="min-h-[11px] min-w-0 sm:min-h-[12px] md:min-h-[14px]">
           {article.subcategory ? (
-            <StoriesPageLink
-              className="block truncate font-futura text-[length:calc(7px+1pt)] font-medium tracking-[-0.03em] uppercase text-black underline-offset-2 hover:underline sm:text-[length:calc(8px+1pt)] md:text-[length:calc(9px+1pt)]"
+            <span
+              className="block truncate font-futura text-[length:calc(7px+1pt)] font-medium tracking-[-0.03em] uppercase text-black sm:text-[length:calc(8px+1pt)] md:text-[length:calc(9px+1pt)]"
             >
               {article.subcategory}
-            </StoriesPageLink>
+            </span>
           ) : null}
         </div>
         <Link href={href} className="block min-w-0">
@@ -1216,7 +1209,6 @@ function renderSectionContent(
             subtitleHref={
               article.author?.slug ? `/contributors/${article.author.slug}` : undefined
             }
-            categoryHref="/stories"
             categoryLabel={article.subcategory}
             href={`/stories/${article.slug}`}
             priority={priority}

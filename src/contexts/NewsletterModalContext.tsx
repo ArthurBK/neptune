@@ -165,14 +165,14 @@ function NewsletterModalInner({ children, autoOpen }: { children: ReactNode; aut
                 alt="NEPTUNE"
                 width={4647}
                 height={760}
-                className="h-auto w-1/2 max-w-[11rem]"
+                className="h-auto w-[44%] max-w-[9.5rem]"
               />
-              <span className="font-article-title text-2xl font-normal leading-none md:text-3xl">
+              <span className="font-article-title text-xl font-normal leading-none md:text-2xl">
                 Newsletter
               </span>
             </h2>
 
-            <p className="mt-3 text-center font-futura text-sm text-black">
+            <p className="mt-3 text-center font-futura text-sm font-normal italic text-black">
               Access great interiors and great conversations!
             </p>
 

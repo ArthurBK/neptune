@@ -85,7 +85,7 @@ export default async function InteriorsArticlePage({ params }: ArticlePageProps)
             </p>
           )}
           <h1
-            className={`mx-auto max-w-3xl whitespace-pre-line leading-tight tracking-tight font-article-title ${typography.titleSizeClass}`}
+            className={`mx-auto max-w-3xl whitespace-pre-line leading-none tracking-tight font-article-title ${typography.titleSizeClass}`}
             style={{ color: typography.titleColor }}
           >
             {article.title}

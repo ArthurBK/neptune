@@ -283,6 +283,9 @@ function createComponents(
           dimensions?.width && dimensions?.height
             ? Math.max(1, Math.round((imageWidth * dimensions.height) / dimensions.width))
             : defaultHeight
+        const centeredImageMaxWidth = layout === 'center'
+          ? `calc((100svh - var(--header-height) - 2rem) * ${imageWidth / computedHeight})`
+          : undefined
         const imageUrl = urlFor(value.image)
           .width(imageWidth)
           .height(computedHeight)
@@ -310,13 +313,13 @@ function createComponents(
 
         return (
           <figure className={figureClass} style={{ maxWidth: figureMaxWidth }}>
-            <div className="w-full">
+            <div className="mx-auto w-full" style={{ maxWidth: centeredImageMaxWidth }}>
               <ClickableSingleImage
                 src={imageUrl}
                 alt={value.alt ?? ''}
                 fullSrc={fullUrl}
                 sizes={sizes}
-                aspectRatio={aspectRatio}
+                aspectRatio={aspectRatio ?? (layout === 'center' ? '4 / 3' : null)}
               />
             </div>
             {hasCaptionContent(value.caption) && (
