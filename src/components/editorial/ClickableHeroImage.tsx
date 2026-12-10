@@ -33,7 +33,7 @@ export function ClickableHeroImage({ src, mobileSrc, alt }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mx-auto block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A1A1A] md:w-[calc(100%-2rem)] md:max-w-[min(108svh,1200px)] lg:max-w-[min(128svh,1200px)]"
+        className="article-cover-width block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A1A1A]"
         aria-label="View image fullscreen"
       >
         <div className="relative w-full aspect-3/2 max-md:bg-[#0a0a0a] lg:aspect-video">

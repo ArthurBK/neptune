@@ -45,6 +45,10 @@
   --font-system-sans: Arial, Helvetica, sans-serif;
 }
 
+@utility article-cover-width {
+  @apply mx-auto w-full md:w-[calc(100%-2rem)] md:max-w-[min(108svh,1200px)] lg:max-w-[min(128svh,1200px)];
+}
+
 @utility primary-button {
   @apply w-fit cursor-pointer bg-black px-5 py-2.5 font-futura text-sm uppercase tracking-widest text-white transition-colors hover:bg-[#1f1f1f] disabled:cursor-not-allowed disabled:opacity-60 md:text-base;
 }

@@ -121,7 +121,7 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
               alt={article.coverImage?.alt ?? articleTitleSingleLine(article.title)}
             />
             {hasCaptionContent(article.coverImage?.caption) && (
-              <div className="px-6 md:px-12 lg:px-16 mt-3 text-center">
+              <div className="article-cover-width mt-3 text-center wrap-break-word max-md:px-6">
                 <p className="text-sm italic text-[#6B6B6B]">
                   <SanityCaption value={article.coverImage?.caption} />
                 </p>
