@@ -12,7 +12,7 @@ export default async function ContactPage() {
           </h1>
         </header>
 
-        <section className="mx-auto max-w-3xl border-[clamp(10px,2.5vw,25px)] border-white p-4 md:p-8">
+        <section className="mx-auto max-w-3xl">
           <ContactForm />
         </section>
       </div>

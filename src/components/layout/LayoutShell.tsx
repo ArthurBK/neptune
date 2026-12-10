@@ -23,7 +23,6 @@ function LayoutShellInner({
   instagramUrl,
   cookieBannerLocale,
   isHomePage,
-  isContactPage,
   showShop,
   showStories,
   showContributors,
@@ -32,7 +31,6 @@ function LayoutShellInner({
   instagramUrl?: string | null
   cookieBannerLocale: 'en' | 'fr'
   isHomePage: boolean
-  isContactPage: boolean
   showShop: boolean
   showStories: boolean
   showContributors: boolean
@@ -40,12 +38,12 @@ function LayoutShellInner({
   const { isFooterSuppressed } = useFooterVisibility()
 
   return (
-    <div className={isContactPage ? 'contents [--page-background:#F3EFEF]' : 'contents'}>
+    <>
       <Header isHomePage={isHomePage} showShop={showShop} showStories={showStories} showContributors={showContributors} />
-      <div className="flex-1 min-h-0 min-w-0 bg-[var(--page-background,transparent)] pt-(--header-height)">{children}</div>
+      <div className="flex-1 min-h-0 min-w-0 pt-(--header-height)">{children}</div>
       {!isFooterSuppressed && <Footer instagramUrl={instagramUrl} />}
       <CookieBanner locale={cookieBannerLocale} />
-    </div>
+    </>
   )
 }
 
@@ -84,7 +82,7 @@ export function LayoutShell({
       <HeaderVariantProvider initialVariant={isHome ? initialHomeHeaderVariant : 'light'}>
         <FooterVisibilityProvider>
           <NewsletterModalProvider autoOpen={isHome && !isPreview}>
-            <LayoutShellInner instagramUrl={instagramUrl} cookieBannerLocale={cookieBannerLocale} isHomePage={isHome} isContactPage={segment === 'contact'} showShop={showShop} showStories={showStories} showContributors={showContributors}>
+            <LayoutShellInner instagramUrl={instagramUrl} cookieBannerLocale={cookieBannerLocale} isHomePage={isHome} showShop={showShop} showStories={showStories} showContributors={showContributors}>
               {children}
             </LayoutShellInner>
           </NewsletterModalProvider>

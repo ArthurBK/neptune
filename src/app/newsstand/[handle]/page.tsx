@@ -67,7 +67,7 @@ export default async function NewsstandProductPage({ params }: ProductPageProps)
         {/* Product info */}
         <div className="flex flex-col bg-white lg:justify-start">
           <div className="px-4 pt-4 pb-6 lg:pl-4 lg:pr-8 lg:pt-4 lg:pb-16">
-            <h1 className="font-serif text-lg md:text-xl text-[#1A1A1A] uppercase tracking-wide">
+            <h1 className="font-article-title text-lg md:text-xl text-[#1A1A1A] uppercase tracking-wide">
               {product.title}
             </h1>
 
