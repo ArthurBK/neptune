@@ -26,6 +26,8 @@ interface TypographyOptions {
   fontFamilyClass: string
   bodySizeClass: string
   titleColor: string
+  pairPhotosOnDesktop?: boolean
+  centeredPhotoAspectRatio?: number
   textColor?: string
 }
 
@@ -251,7 +253,8 @@ function createComponents(
         const blockAny = value as { imageDimensions?: { width?: number; height?: number } }
         const dimensions =
           imageAsset?.asset?.metadata?.dimensions ?? blockAny.imageDimensions
-        const aspectRatio =
+        const frameRatio = layout === 'center' ? typography.centeredPhotoAspectRatio : undefined
+        const aspectRatio = frameRatio ? String(frameRatio) :
           dimensions?.width && dimensions?.height
             ? `${dimensions.width} / ${dimensions.height}`
             : null
@@ -285,7 +288,7 @@ function createComponents(
             ? Math.max(1, Math.round((imageWidth * dimensions.height) / dimensions.width))
             : defaultHeight
         const centeredImageMaxWidth = layout === 'center'
-          ? `calc(72svh * ${dimensions?.width && dimensions?.height ? dimensions.width / dimensions.height : 16 / 10})`
+          ? `calc(72svh * ${frameRatio ?? (dimensions?.width && dimensions?.height ? dimensions.width / dimensions.height : 16 / 10)})`
           : undefined
         const imageUrl = urlFor(value.image)
           .width(imageWidth)
@@ -380,7 +383,13 @@ function createComponents(
           })
           .filter((x): x is NonNullable<typeof x> => x !== null)
 
-        return <ImageGridLightbox images={gridImages} />
+        return (
+          <ImageGridLightbox
+            images={gridImages}
+            pairOnDesktop={typography.pairPhotosOnDesktop}
+            aspectRatio={typography.pairPhotosOnDesktop ? typography.centeredPhotoAspectRatio : undefined}
+          />
+        )
       },
       pteVideoBlock: ({ value }) => {
         const embed = videoEmbedFromUrl(value?.url)
@@ -503,6 +512,8 @@ function createComponents(
 interface ArticleBodyProps {
   value: unknown
   titleColor: string
+  pairPhotosOnDesktop?: boolean
+  centeredPhotoAspectRatio?: number
   fontFamilyClass?: string
   bodySizeClass?: string
   textColor?: string
@@ -512,6 +523,8 @@ interface ArticleBodyProps {
 export function ArticleBody({
   value,
   titleColor,
+  centeredPhotoAspectRatio,
+  pairPhotosOnDesktop,
   fontFamilyClass = 'font-serif',
   bodySizeClass = 'text-[20px] md:text-[22px]',
   textColor,
@@ -546,15 +559,45 @@ export function ArticleBody({
     }
   })
 
+  const content = pairPhotosOnDesktop ? body.flatMap((block, index) => {
+    const isGalleryPhoto = (entry: typeof block) =>
+      entry?._type === 'pteImageBlock' ||
+      (entry?._type === 'pteImageGridBlock' &&
+        !entry.images?.some((image: { captionSpansGrid?: boolean }) => image.captionSpansGrid))
+
+    if (!isGalleryPhoto(block)) return [block]
+    if (isGalleryPhoto(body[index - 1])) return []
+
+    const images = []
+    for (let next = index; isGalleryPhoto(body[next]); next += 1) {
+      const entry = body[next]
+      if (entry._type === 'pteImageGridBlock') {
+        images.push(...(entry.images ?? []))
+      } else if (entry.image?.asset) {
+        images.push({
+          ...entry.image,
+          _key: entry._key,
+          alt: entry.alt ?? entry.image.alt,
+          caption: entry.caption,
+          imageDimensions: entry.imageDimensions,
+        })
+      }
+    }
+
+    return [{ _type: 'pteImageGridBlock', _key: block._key, images }]
+  }) : body
+
   return (
     <div className="w-full">
       <article className="overflow-x-visible">
         <PortableText
-          value={body}
+          value={content}
           components={createComponents(isFirstParagraph, {
             fontFamilyClass,
             bodySizeClass,
             titleColor,
+            centeredPhotoAspectRatio,
+            pairPhotosOnDesktop,
             textColor,
           })}
         />

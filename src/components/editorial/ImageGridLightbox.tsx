@@ -16,7 +16,15 @@ type GridImage = {
   height?: number
 }
 
-export function ImageGridLightbox({ images }: { images: GridImage[] }) {
+export function ImageGridLightbox({
+  images,
+  pairOnDesktop = false,
+  aspectRatio,
+}: {
+  images: GridImage[]
+  pairOnDesktop?: boolean
+  aspectRatio?: number
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   const gridCount = images.length === 2 ? 2 : 3
@@ -133,7 +141,7 @@ export function ImageGridLightbox({ images }: { images: GridImage[] }) {
       <div className="max-w-[940px] mx-auto px-6 md:px-6 my-6 md:my-8">
         <div
           className={`grid gap-4 md:gap-7 ${
-            gridCount === 2 ? 'grid-cols-2 md:grid-cols-2' : 'grid-cols-3 md:grid-cols-3'
+            pairOnDesktop ? 'grid-cols-1 md:grid-cols-2' : gridCount === 2 ? 'grid-cols-2' : 'grid-cols-3'
           }`}
         >
           {images.map((img, i) => (
@@ -150,13 +158,14 @@ export function ImageGridLightbox({ images }: { images: GridImage[] }) {
                   width={img.width ?? 1000}
                   height={img.height ?? 1000}
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="w-full h-auto"
+                  className={aspectRatio ? 'w-full object-cover' : 'w-full h-auto'}
+                  style={aspectRatio ? { aspectRatio } : undefined}
                   unoptimized
                 />
               </button>
 
               {shouldRenderPerImageCaptions && hasCaptionContent(img.caption) && (
-                <figcaption className="mt-1 text-sm text-[#6B6B6B] whitespace-normal wrap-break-word">
+                <figcaption className={`mt-1 text-sm text-[#6B6B6B] whitespace-normal wrap-break-word ${pairOnDesktop ? 'text-center' : ''}`}>
                   <SanityCaption value={img.caption} />
                 </figcaption>
               )}

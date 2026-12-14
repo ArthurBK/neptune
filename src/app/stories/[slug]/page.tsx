@@ -144,6 +144,10 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
             fontFamilyClass={typography.fontFamilyClass}
             bodySizeClass={typography.bodySizeClass}
             titleColor={typography.titleColor}
+            pairPhotosOnDesktop={slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier'}
+            centeredPhotoAspectRatio={
+              slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier' ? 17 / 22 : undefined
+            }
             textColor={typography.textColor}
           />
         </div>
