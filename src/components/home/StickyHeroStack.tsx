@@ -828,15 +828,21 @@ function ThreeArticlesContent({
   const usesRichTitle = Array.isArray(titleRichText) && hasRichText(titleRichText)
   const heading = title?.trim() || 'RECENT STORIES'
 
+  const centerPhotos = !heroArticle && articles.length > 0
+
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 bg-white pt-[var(--header-height)]">
-      <div className="mx-auto flex h-full w-full max-w-[900px] min-w-0 flex-col items-center justify-center px-3 py-3 sm:px-5 md:px-8 lg:px-10">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white pt-[var(--header-height)]">
+      <div
+        className={`mx-auto flex min-h-0 w-full max-w-[1200px] min-w-0 flex-1 flex-col items-center justify-center px-3 py-3 sm:px-5 md:px-8 lg:px-10 ${
+          centerPhotos ? 'md:grid md:grid-rows-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)] md:[&>:first-child]:self-end' : ''
+        }`}
+      >
         {usesRichTitle ? (
           <div className="mb-3 max-w-full break-words text-center font-article-title font-normal leading-tight text-black md:mb-4">
             <PortableText value={titleRichText} components={articleSectionTitleComponents} />
           </div>
         ) : (
-          <h2 className="mb-3 max-w-full break-words text-center font-article-title text-xl font-normal leading-tight text-black sm:text-2xl md:mb-4 md:text-3xl lg:text-4xl">
+          <h2 className="mb-3 max-w-full break-words text-center font-article-title text-2xl font-bold leading-[0.98] tracking-wide text-black sm:text-3xl md:mb-4 md:text-4xl md:leading-[1.22]">
             {heading}
           </h2>
         )}
@@ -848,7 +854,9 @@ function ThreeArticlesContent({
           />
         ) : null}
         <div
-          className="mt-2 grid w-full max-w-[820px] min-w-0 grid-cols-3 items-start gap-3 sm:gap-4 md:mt-3 md:gap-8"
+          className={`mt-2 grid w-full min-w-0 grid-cols-3 items-start gap-3 sm:gap-4 md:mt-3 md:gap-8 ${
+            centerPhotos ? 'md:row-span-2 md:mt-0 md:grid-rows-subgrid md:self-stretch md:gap-y-0 md:[&>article]:row-span-2 md:[&>article]:grid md:[&>article]:grid-rows-subgrid md:[&>article]:self-stretch md:[&>article>div]:self-start' : ''
+          }`}
         >
           {articles.slice(0, 3).map((article) => {
             return (
@@ -861,6 +869,9 @@ function ThreeArticlesContent({
             )
           })}
         </div>
+      </div>
+      <div className="shrink-0 px-3">
+        <NewsstandCta compactMobile />
       </div>
     </div>
   )
@@ -900,7 +911,7 @@ function HomeArticleTile({
             alt={article.coverImage?.alt ?? title}
             fill
             className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(max-width: 768px) 30vw, 260px'}
+            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(min-width: 1200px) 350px, 30vw'}
             priority={priority}
           />
         ) : (
@@ -913,7 +924,7 @@ function HomeArticleTile({
         <div className="min-h-[11px] min-w-0 sm:min-h-[12px] md:min-h-[14px]">
           {article.subcategory ? (
             <span
-              className="block truncate font-futura text-[length:calc(7px+1pt)] font-medium tracking-[-0.03em] uppercase text-black sm:text-[length:calc(8px+1pt)] md:text-[length:calc(9px+1pt)]"
+              className="block truncate font-futura text-[length:calc(12px+1pt)] font-medium tracking-[-0.03em] uppercase text-black"
             >
               {article.subcategory}
             </span>
@@ -933,7 +944,7 @@ function HomeArticleTile({
         {article.author?.name?.trim() ? (
           <ContributorCredit
             href={article.author.slug ? `/contributors/${article.author.slug}` : undefined}
-            className="mt-0.5 block min-w-0 whitespace-normal break-words text-[8px] leading-tight text-[#6B6B6B] underline-offset-2 transition-colors sm:text-[9px] md:text-[11px]"
+            className="mt-0.5 block min-w-0 whitespace-normal break-words text-[10px] leading-tight text-[#6B6B6B] underline-offset-2 transition-colors sm:text-[12px] md:text-[15px]"
           >
             By {article.author.name}
           </ContributorCredit>
