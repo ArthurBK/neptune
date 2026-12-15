@@ -855,7 +855,7 @@ function ThreeArticlesContent({
           />
         ) : null}
         <div
-          className={`mt-2 grid w-full max-w-[440px] min-w-0 shrink-0 grid-cols-1 items-start gap-3.5 md:max-w-none md:grid-cols-3 md:mt-3 md:gap-8 ${
+          className={`mt-2 grid w-full max-w-[440px] min-w-0 shrink-0 grid-cols-1 items-start gap-5 max-md:[&>article:nth-child(n+3)]:hidden md:max-w-none md:grid-cols-3 md:mt-3 md:gap-8 ${
             centerPhotos ? 'md:row-span-2 md:mt-0 md:grid-rows-subgrid md:self-stretch md:gap-y-0 md:[&>article]:row-span-2 md:[&>article]:grid md:[&>article]:grid-rows-subgrid md:[&>article]:self-stretch md:[&>article>div]:self-start' : ''
           }`}
         >
@@ -903,7 +903,7 @@ function HomeArticleTile({
       <Link
         href={href}
         className={`relative block w-full overflow-hidden bg-[#E5E5E5] ${
-          isHero ? 'aspect-[16/9]' : 'aspect-[4/3] max-md:aspect-video max-md:w-[min(36vw,18svh,152px)]'
+          isHero ? 'aspect-[16/9]' : 'aspect-[4/3] max-md:aspect-[2/1] max-md:w-[min(80vw,40svh,340px)]'
         }`}
       >
         {imageUrl ? (
@@ -912,7 +912,7 @@ function HomeArticleTile({
             alt={article.coverImage?.alt ?? title}
             fill
             className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(width < 48rem) min(36vw, 18svh, 152px), (min-width: 1200px) 350px, 30vw'}
+            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(width < 48rem) min(80vw, 40svh, 340px), (min-width: 1200px) 350px, 30vw'}
             priority={priority}
           />
         ) : (
