@@ -270,7 +270,7 @@ export function HomeScrollContainer({ sections, children }: HomeScrollContainerP
   return (
     <div
       ref={scrollRef}
-      className="fixed left-0 right-0 top-0 z-10 h-screen overflow-x-hidden overflow-y-auto overscroll-contain w-full min-w-0"
+      className="fixed left-0 right-0 top-0 z-10 h-svh overflow-x-hidden md:h-screen [--section-height:100svh] md:[--section-height:100vh] overflow-y-auto overscroll-contain w-full min-w-0"
       style={
         sectionHeightPx > 0
           ? { ['--section-height' as string]: `${sectionHeightPx}px` }
@@ -283,7 +283,7 @@ export function HomeScrollContainer({ sections, children }: HomeScrollContainerP
           minHeight:
             sectionHeightPx > 0
               ? `${totalSections * sectionHeightPx}px`
-              : `calc(${totalSections} * 100vh)`,
+              : `calc(${totalSections} * var(--section-height))`,
         }}
       >
         <StickyHeroStack

@@ -871,7 +871,7 @@ function ThreeArticlesContent({
           })}
         </div>
       </div>
-      <div className="shrink-0 px-3">
+      <div className="shrink-0 px-3 max-md:pb-[env(safe-area-inset-bottom)]">
         <NewsstandCta compactMobile />
       </div>
     </div>
@@ -903,7 +903,7 @@ function HomeArticleTile({
       <Link
         href={href}
         className={`relative block w-full overflow-hidden bg-[#E5E5E5] ${
-          isHero ? 'aspect-[16/9]' : 'aspect-[4/3] max-md:aspect-[2/1] max-md:w-[min(80vw,40svh,340px)]'
+          isHero ? 'aspect-[16/9]' : 'aspect-[4/3] max-md:aspect-[2/1] max-md:w-[min(80vw,38svh,340px)] max-md:[@media(min-height:740px)]:aspect-video max-md:[@media(min-height:740px)]:w-[min(80vw,40svh,340px)]'
         }`}
       >
         {imageUrl ? (
@@ -912,7 +912,7 @@ function HomeArticleTile({
             alt={article.coverImage?.alt ?? title}
             fill
             className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(width < 48rem) min(80vw, 40svh, 340px), (min-width: 1200px) 350px, 30vw'}
+            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(width < 48rem) and (height >= 740px) min(80vw, 40svh, 340px), (width < 48rem) min(80vw, 38svh, 340px), (min-width: 1200px) 350px, 30vw'}
             priority={priority}
           />
         ) : (
@@ -921,7 +921,7 @@ function HomeArticleTile({
           </div>
         )}
       </Link>
-      <div className={`shrink-0 pt-1.5 text-center sm:pt-2 ${isHero ? 'md:pt-2' : 'max-md:w-full max-md:pt-0.5 md:pt-3'}`}>
+      <div className={`shrink-0 pt-1.5 text-center sm:pt-2 ${isHero ? 'md:pt-2' : 'max-md:w-full max-md:pt-2 md:pt-3'}`}>
         <div className="min-h-[11px] min-w-0 sm:min-h-[12px] md:min-h-[14px]">
           {article.subcategory ? (
             <span
