@@ -1,7 +1,7 @@
 import { defineQuery } from 'next-sanity'
 
 // A deleted person's credit stays on the article without a profile URL.
-const AUTHOR_CREDIT = /* groq */ `coalesce(
+export const AUTHOR_CREDIT = /* groq */ `coalesce(
   author->{ name, "slug": slug.current },
   select(defined(authorName) => { "name": authorName, "slug": null })
 )`

@@ -825,21 +825,21 @@ function ThreeArticlesContent({
   titleRichText?: HomeRichText | null
   priority?: boolean
 }) {
-  const usesRichTitle = Array.isArray(titleRichText)
-  const showTitle = usesRichTitle ? hasRichText(titleRichText) : Boolean(title)
+  const usesRichTitle = Array.isArray(titleRichText) && hasRichText(titleRichText)
+  const heading = title?.trim() || 'RECENT STORIES'
 
   return (
     <div className="flex h-full min-h-0 w-full min-w-0 bg-white pt-[var(--header-height)]">
       <div className="mx-auto flex h-full w-full max-w-[900px] min-w-0 flex-col items-center justify-center px-3 py-3 sm:px-5 md:px-8 lg:px-10">
-        {usesRichTitle && showTitle ? (
-          <div className="mb-3 max-w-full break-words text-center font-serif font-normal leading-tight text-black md:mb-4">
+        {usesRichTitle ? (
+          <div className="mb-3 max-w-full break-words text-center font-article-title font-normal leading-tight text-black md:mb-4">
             <PortableText value={titleRichText} components={articleSectionTitleComponents} />
           </div>
-        ) : !usesRichTitle && title ? (
-          <h2 className="mb-3 max-w-full break-words text-center font-serif text-xl font-bold leading-tight text-black sm:text-2xl md:mb-4 md:text-3xl lg:text-4xl">
-            {title}
+        ) : (
+          <h2 className="mb-3 max-w-full break-words text-center font-article-title text-xl font-normal leading-tight text-black sm:text-2xl md:mb-4 md:text-3xl lg:text-4xl">
+            {heading}
           </h2>
-        ) : null}
+        )}
         {heroArticle ? (
           <HomeArticleTile
             article={heroArticle}
@@ -848,9 +848,7 @@ function ThreeArticlesContent({
           />
         ) : null}
         <div
-          className={`grid w-full max-w-[820px] min-w-0 grid-cols-3 items-start gap-3 sm:gap-4 md:gap-8 ${
-            heroArticle || showTitle ? 'mt-2 md:mt-3' : ''
-          }`}
+          className="mt-2 grid w-full max-w-[820px] min-w-0 grid-cols-3 items-start gap-3 sm:gap-4 md:mt-3 md:gap-8"
         >
           {articles.slice(0, 3).map((article) => {
             return (
