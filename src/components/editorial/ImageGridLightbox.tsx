@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image, { type ImageLoaderProps } from 'next/image'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { SanityCaption, hasCaptionContent } from '@/components/shared/SanityCaption'
@@ -14,6 +14,14 @@ type GridImage = {
   captionSpansGrid?: boolean
   width?: number
   height?: number
+}
+
+function loadGalleryThumbnail({ src, width }: ImageLoaderProps) {
+  const url = new URL(src)
+  url.searchParams.set('w', String(width))
+  url.searchParams.set('q', '76')
+  url.searchParams.set('auto', 'format')
+  return url.toString()
 }
 
 export function ImageGridLightbox({
@@ -157,10 +165,13 @@ export function ImageGridLightbox({
                   alt={img.alt || 'Image'}
                   width={img.width ?? 1000}
                   height={img.height ?? 1000}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes={pairOnDesktop
+                    ? '(width < 48rem) calc(100vw - 3rem), (width < 940px) 50vw, 423px'
+                    : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+                  loader={pairOnDesktop ? loadGalleryThumbnail : undefined}
                   className={aspectRatio ? 'w-full object-cover' : 'w-full h-auto'}
                   style={aspectRatio ? { aspectRatio } : undefined}
-                  unoptimized
+                  unoptimized={!pairOnDesktop}
                 />
               </button>
 
