@@ -12,6 +12,15 @@ import type { HomeSection } from './StickyHeroStack'
 const WHEEL_THRESHOLD = 20
 const TOUCH_SWIPE_THRESHOLD_PX = 50
 
+function canScrollInsideSection(target: EventTarget | null, delta: number) {
+  if (!(target instanceof Element)) return false
+  const scroller = target.closest<HTMLElement>('[data-home-section-scroll]')
+  if (!scroller || getComputedStyle(scroller).overflowY !== 'auto') return false
+  return delta > 0
+    ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
+    : delta < 0 && scroller.scrollTop > 1
+}
+
 function useSectionHeight(scrollRef: React.RefObject<HTMLDivElement | null>) {
   const [sectionHeight, setSectionHeight] = useState(0)
 
@@ -134,6 +143,7 @@ export function HomeScrollContainer({ sections, children }: HomeScrollContainerP
     if (!el) return
 
     const onWheel = (e: WheelEvent) => {
+      if (canScrollInsideSection(e.target, e.deltaY)) return
       const sectionHeight = el.clientHeight
       if (sectionHeight <= 0) return
       e.preventDefault()
@@ -164,6 +174,13 @@ export function HomeScrollContainer({ sections, children }: HomeScrollContainerP
     }
 
     const onTouchMove = (e: TouchEvent) => {
+      const startY = touchStartYRef.current
+      if (startY == null) return
+      const delta = startY - e.touches[0].clientY
+      if (canScrollInsideSection(e.target, delta)) {
+        touchStartYRef.current = null
+        return
+      }
       if (el.clientHeight > 0) e.preventDefault()
     }
 

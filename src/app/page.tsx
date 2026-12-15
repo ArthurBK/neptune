@@ -1,8 +1,10 @@
 import { sanityFetch } from '@/sanity/lib/client'
+import { isStoriesVisible } from '@/sanity/lib/stories'
 import { urlFor } from '@/sanity/lib/image'
 import {
   FEATURED_ARTICLES_HOME_QUERY,
   HOME_PAGE_QUERY,
+  RECENT_STORIES_HOME_QUERY,
   SITE_SETTINGS_QUERY,
 } from '@/sanity/lib/queries'
 import { shopifyFetch } from '@/lib/shopify/client'
@@ -98,7 +100,7 @@ function toFeaturedProduct(node: {
 
 export default async function Home() {
   const [homePage, settings] = await Promise.all([
-    sanityFetch<{ sections?: HomePageSection[]; hasConfiguredSections?: boolean } | null>(HOME_PAGE_QUERY),
+    sanityFetch<{ sections?: HomePageSection[]; hasConfiguredSections?: boolean; hasArticleRow?: boolean } | null>(HOME_PAGE_QUERY),
     sanityFetch<{
       instagramUrl?: string | null
       newsletterHeadline?: string | null
@@ -311,6 +313,11 @@ export default async function Home() {
     } catch (err) {
       console.error('[Home] Shopify fallback fetch error:', err)
     }
+  }
+
+  if (!homePage?.hasArticleRow && await isStoriesVisible()) {
+    const articles = await sanityFetch<HomePageArticle[]>(RECENT_STORIES_HOME_QUERY)
+    if (articles?.length) sections.push({ type: 'articleRow', data: { articles } })
   }
 
   return (

@@ -1,7 +1,7 @@
 import { defineQuery } from 'next-sanity'
 
 // A deleted person's credit stays on the article without a profile URL.
-export const AUTHOR_CREDIT = /* groq */ `coalesce(
+const AUTHOR_CREDIT = /* groq */ `coalesce(
   author->{ name, "slug": slug.current },
   select(defined(authorName) => { "name": authorName, "slug": null })
 )`
@@ -41,10 +41,19 @@ export const HOME_MENU_QUERY = defineQuery(/* groq */ `
   }
 `)
 
+export const RECENT_STORIES_HOME_QUERY = `
+  *[_type == "article" && defined(slug.current) && defined(coverImage.asset)]
+    | order(publishedAt desc)[0...3] {
+      _id, title, "slug": slug.current, category, subcategory, coverImage,
+      "author": ${AUTHOR_CREDIT}
+    }
+`
+
 // Home page sections (configurable in Studio)
 export const HOME_PAGE_QUERY = `
   *[_type == "homePage" && _id == "homePage"][0] {
     "hasConfiguredSections": count(sections) > 0,
+    "hasArticleRow": count(sections[_type == "homeThreeArticlesBlock"]) > 0,
     sections[${VISIBLE_HOME_SECTION}] {
       menuAppearance { textColor, background },
       _type,

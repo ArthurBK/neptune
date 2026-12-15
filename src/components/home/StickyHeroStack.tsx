@@ -833,7 +833,8 @@ function ThreeArticlesContent({
   return (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white pt-[var(--header-height)]">
       <div
-        className={`mx-auto flex min-h-0 w-full max-w-[1200px] min-w-0 flex-1 flex-col items-center justify-center px-3 py-3 sm:px-5 md:px-8 lg:px-10 ${
+        data-home-section-scroll
+        className={`mx-auto flex min-h-0 w-full max-w-[1200px] min-w-0 flex-1 flex-col items-center max-md:overflow-y-auto max-md:overscroll-contain md:justify-center px-3 py-3 sm:px-5 md:px-8 lg:px-10 ${
           centerPhotos ? 'md:grid md:grid-rows-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)] md:[&>:first-child]:self-end' : ''
         }`}
       >
@@ -854,7 +855,7 @@ function ThreeArticlesContent({
           />
         ) : null}
         <div
-          className={`mt-2 grid w-full min-w-0 grid-cols-3 items-start gap-3 sm:gap-4 md:mt-3 md:gap-8 ${
+          className={`mt-2 grid w-full max-w-[440px] min-w-0 shrink-0 grid-cols-1 items-start gap-5 md:max-w-none md:grid-cols-3 md:mt-3 md:gap-8 ${
             centerPhotos ? 'md:row-span-2 md:mt-0 md:grid-rows-subgrid md:self-stretch md:gap-y-0 md:[&>article]:row-span-2 md:[&>article]:grid md:[&>article]:grid-rows-subgrid md:[&>article]:self-stretch md:[&>article>div]:self-start' : ''
           }`}
         >
@@ -911,7 +912,7 @@ function HomeArticleTile({
             alt={article.coverImage?.alt ?? title}
             fill
             className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(min-width: 1200px) 350px, 30vw'}
+            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(max-width: 475px) 94vw, (max-width: 767px) 440px, (min-width: 1200px) 350px, 30vw'}
             priority={priority}
           />
         ) : (
@@ -935,7 +936,7 @@ function HomeArticleTile({
             className={`max-w-full break-words font-article-title font-bold leading-tight text-black underline-offset-4 transition-opacity group-hover:underline ${
               isHero
                 ? 'line-clamp-2 text-[11px] sm:text-xs md:text-base lg:text-lg'
-                : 'line-clamp-3 text-[9px] sm:text-[11px] md:text-base lg:text-lg'
+                : 'line-clamp-3 text-lg md:text-base lg:text-lg'
             }`}
           >
             {title}
@@ -944,7 +945,7 @@ function HomeArticleTile({
         {article.author?.name?.trim() ? (
           <ContributorCredit
             href={article.author.slug ? `/contributors/${article.author.slug}` : undefined}
-            className="mt-0.5 block min-w-0 whitespace-normal break-words text-[10px] leading-tight text-[#6B6B6B] underline-offset-2 transition-colors sm:text-[12px] md:text-[15px]"
+            className="mt-0.5 block min-w-0 whitespace-normal break-words text-[13px] leading-tight text-[#6B6B6B] underline-offset-2 transition-colors md:text-[15px]"
           >
             By {article.author.name}
           </ContributorCredit>
