@@ -835,7 +835,7 @@ function ThreeArticlesContent({
       <div
         data-home-section-scroll
         className={`mx-auto flex min-h-0 w-full max-w-[1200px] min-w-0 flex-1 flex-col items-center max-md:overflow-y-auto max-md:overscroll-contain max-md:justify-center-safe md:justify-center px-3 py-3 sm:px-5 md:px-8 lg:px-10 ${
-          centerPhotos ? 'md:grid md:grid-rows-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)] md:[&>:first-child]:self-end' : ''
+          centerPhotos ? 'md:max-w-[1440px] md:grid md:grid-rows-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)] md:[&>:first-child]:self-end' : ''
         }`}
       >
         {usesRichTitle ? (
@@ -912,7 +912,7 @@ function HomeArticleTile({
             alt={article.coverImage?.alt ?? title}
             fill
             className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(width < 48rem) and (height >= 740px) min(80vw, 40svh, 340px), (width < 48rem) min(80vw, 38svh, 340px), (min-width: 1200px) 350px, 30vw'}
+            sizes={isHero ? '(max-width: 768px) 82vw, 420px' : '(width < 48rem) and (height >= 740px) min(80vw, 40svh, 340px), (width < 48rem) min(80vw, 38svh, 340px), (min-width: 1440px) 430px, (min-width: 1024px) calc((100vw - 152px) / 3), calc((100vw - 136px) / 3)'}
             priority={priority}
           />
         ) : (
