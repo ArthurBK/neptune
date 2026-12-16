@@ -62,6 +62,7 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
 
   if (!article) notFound()
 
+  const isCartierStory = slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier'
   const coverImageUrl = article.coverImage?.asset
     ? urlFor(article.coverImage).ignoreImageParams().width(2400).quality(90).url()
     : null
@@ -116,8 +117,13 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
         {coverImageUrl && article.coverImage && (
           <>
             <ClickableHeroImage
-              src={coverImageUrl}
-              mobileSrc={urlFor(article.coverImage).width(2400).height(1600).quality(90).url()}
+              src={isCartierStory
+                ? urlFor(article.coverImage).ignoreImageParams().width(1280).quality(76).format('webp').url()
+                : coverImageUrl}
+              mobileSrc={isCartierStory
+                ? urlFor(article.coverImage).width(800).height(533).quality(76).format('webp').url()
+                : urlFor(article.coverImage).width(2400).height(1600).quality(90).url()}
+              fullSrc={isCartierStory ? coverImageUrl : undefined}
               alt={article.coverImage?.alt ?? articleTitleSingleLine(article.title)}
             />
             {hasCaptionContent(article.coverImage?.caption) && (
@@ -144,9 +150,9 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
             fontFamilyClass={typography.fontFamilyClass}
             bodySizeClass={typography.bodySizeClass}
             titleColor={typography.titleColor}
-            pairPhotosOnDesktop={slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier'}
+            pairPhotosOnDesktop={isCartierStory}
             centeredPhotoAspectRatio={
-              slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier' ? 17 / 22 : undefined
+              isCartierStory ? 17 / 22 : undefined
             }
             textColor={typography.textColor}
           />

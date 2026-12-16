@@ -772,7 +772,7 @@ function ArticleSplitContent({
           )}
         </div>
         {/* On mobile, keep the text directly below the square image. */}
-        <div className="flex-none md:flex-1 min-w-0 flex flex-col items-center md:items-start text-center md:text-left justify-start md:justify-center px-4 md:px-10 lg:px-16 pt-2 pb-1 md:py-12">
+        <div className="flex-none md:flex-1 min-w-0 flex flex-col items-center md:items-start text-center md:text-left justify-start md:justify-center px-4 md:pl-5 md:pr-10 lg:pl-8 lg:pr-16 pt-2 pb-1 md:py-12">
           <span className="font-futura font-medium text-[length:calc(12px+1pt)] tracking-[-0.03em] uppercase text-black">
             {categoryLabel ?? 'Cover Story'}
           </span>
@@ -843,7 +843,7 @@ function ThreeArticlesContent({
             <PortableText value={titleRichText} components={articleSectionTitleComponents} />
           </div>
         ) : (
-          <h2 className="mb-2 max-w-full break-words text-center font-article-title text-2xl font-bold leading-[0.98] tracking-wide text-black sm:text-3xl md:mb-4 md:text-4xl md:leading-[1.22]">
+          <h2 className="mb-2 max-w-full break-words text-center font-futura text-xl font-normal uppercase tracking-wide text-black md:mb-4 md:text-2xl">
             {heading}
           </h2>
         )}
@@ -855,7 +855,7 @@ function ThreeArticlesContent({
           />
         ) : null}
         <div
-          className={`mt-2 grid w-full max-w-[440px] min-w-0 shrink-0 grid-cols-1 items-start gap-5 max-md:[&>article:nth-child(n+3)]:hidden md:max-w-none md:grid-cols-3 md:mt-3 md:gap-8 ${
+          className={`mt-2 grid w-full max-w-[440px] min-w-0 shrink-0 grid-cols-1 items-start gap-6 max-md:[&>article:nth-child(n+3)]:hidden md:max-w-none md:grid-cols-3 md:mt-3 md:gap-9 ${
             centerPhotos ? 'md:row-span-2 md:mt-0 md:grid-rows-subgrid md:self-stretch md:gap-y-0 md:[&>article]:row-span-2 md:[&>article]:grid md:[&>article]:grid-rows-subgrid md:[&>article]:self-stretch md:[&>article>div]:self-start' : ''
           }`}
         >

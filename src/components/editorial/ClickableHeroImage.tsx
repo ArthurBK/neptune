@@ -6,10 +6,11 @@ import Image from 'next/image'
 type Props = {
   src: string
   mobileSrc: string
+  fullSrc?: string
   alt: string
 }
 
-export function ClickableHeroImage({ src, mobileSrc, alt }: Props) {
+export function ClickableHeroImage({ src, mobileSrc, fullSrc, alt }: Props) {
   const [open, setOpen] = useState(false)
 
   const close = useCallback(() => setOpen(false), [])
@@ -83,7 +84,7 @@ export function ClickableHeroImage({ src, mobileSrc, alt }: Props) {
             </button>
             <div className="relative w-full overflow-hidden" style={{ height: '75vh' }}>
               <Image
-                src={src}
+                src={fullSrc ?? src}
                 alt={alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 80vw"

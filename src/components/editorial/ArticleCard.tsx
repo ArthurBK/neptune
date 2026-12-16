@@ -102,7 +102,7 @@ export function ArticleCard({
           <div className="min-w-0 flex-1 flex items-center">
             <div className="w-full max-w-[440px] text-left">
               {subcategory && (
-                <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-black mb-1">
+                <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-[#1A1A1A] mb-1">
                   {subcategory}
                 </p>
               )}
@@ -114,7 +114,7 @@ export function ArticleCard({
               {author?.name?.trim() && (
                 <ContributorCredit
                   href={author.slug ? `/contributors/${author.slug}` : undefined}
-                  className="block w-full text-left text-[#6B6B6B] underline-offset-2 transition-colors text-base"
+                  className="block w-full text-left text-[#1A1A1A] hover:text-[#1A1A1A]! underline-offset-2 transition-colors text-base"
                 >
                   By {author.name}
                 </ContributorCredit>
@@ -153,7 +153,7 @@ export function ArticleCard({
         </Link>
         <div className="mt-2 lg:shrink-0">
           {subcategory && (
-            <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-black mb-1">
+            <p className="tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-[#1A1A1A] mb-1">
               {subcategory}
             </p>
           )}
@@ -166,7 +166,7 @@ export function ArticleCard({
         {author?.name?.trim() && (
           <ContributorCredit
             href={author.slug ? `/contributors/${author.slug}` : undefined}
-            className="block lg:shrink-0 text-[#6B6B6B] underline-offset-2 transition-colors text-sm"
+            className="block lg:shrink-0 text-[#1A1A1A] hover:text-[#1A1A1A]! underline-offset-2 transition-colors text-sm"
           >
             By {author.name}
           </ContributorCredit>
@@ -202,7 +202,7 @@ export function ArticleCard({
         <div className={isCompact ? 'mt-3' : 'mt-4'}>
           {subcategory && (
             <p
-              className={`tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-black mb-1`}
+              className={`tracking-[-0.03em] text-[length:calc(12px+1pt)] uppercase font-futura font-medium text-[#1A1A1A] mb-1`}
             >
               {subcategory}
             </p>
@@ -219,7 +219,7 @@ export function ArticleCard({
       {author?.name?.trim() && (
         <ContributorCredit
           href={author.slug ? `/contributors/${author.slug}` : undefined}
-          className={`block text-[#6B6B6B] underline-offset-2 transition-colors ${isCompact ? 'text-sm' : 'text-base'}`}
+          className={`block text-[#1A1A1A] hover:text-[#1A1A1A]! underline-offset-2 transition-colors ${isCompact ? 'text-sm' : 'text-base'}`}
         >
           By {author.name}
         </ContributorCredit>
