@@ -63,9 +63,15 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound()
 
   const isCartierStory = slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier'
-  const coverImageUrl = article.coverImage?.asset
-    ? urlFor(article.coverImage).ignoreImageParams().width(2400).quality(90).url()
+  const coverImage = article.coverImage?.asset
+    ? urlFor(article.coverImage).ignoreImageParams()
     : null
+  // The original Cartier cover has a transparent strip starting after column 1824.
+  const trimmedCartierCover = isCartierStory &&
+    article.coverImage?.asset?._ref === 'image-21d1f64e0f47bbbd3ba8defc2c4ed24e0d3af1b3-2048x1500-png'
+    ? coverImage?.rect(0, 0, 1825, 1500)
+    : undefined
+  const coverImageUrl = (trimmedCartierCover ?? coverImage)?.width(2400).quality(90).url()
 
   const relatedArticles = relatedArticlesFromSanity(article.relatedArticles)
   const typography = resolveArticleTypography(article.typography)
@@ -118,10 +124,10 @@ export default async function StoryArticlePage({ params }: ArticlePageProps) {
           <>
             <ClickableHeroImage
               src={isCartierStory
-                ? urlFor(article.coverImage).ignoreImageParams().width(1280).quality(76).format('webp').url()
+                ? (trimmedCartierCover ?? urlFor(article.coverImage).ignoreImageParams()).width(1280).quality(76).format('webp').url()
                 : coverImageUrl}
               mobileSrc={isCartierStory
-                ? urlFor(article.coverImage).width(800).height(533).quality(76).format('webp').url()
+                ? (trimmedCartierCover ?? urlFor(article.coverImage).height(533)).width(800).quality(76).format('webp').url()
                 : urlFor(article.coverImage).width(2400).height(1600).quality(90).url()}
               fullSrc={isCartierStory ? coverImageUrl : undefined}
               alt={article.coverImage?.alt ?? articleTitleSingleLine(article.title)}
