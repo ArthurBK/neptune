@@ -246,7 +246,7 @@ function PhotoCarousel({ slides, priority }: { slides: NewsstandPhotoSlide[]; pr
   return (
     <section
       ref={sectionRef}
-      className="relative isolate h-full w-full overflow-hidden bg-black"
+      className="relative isolate h-full w-full overflow-hidden bg-[#F3EFEF]"
       aria-label="Photo carousel"
       aria-roledescription="carousel"
       onFocusCapture={() => setIsControlFocused(true)}

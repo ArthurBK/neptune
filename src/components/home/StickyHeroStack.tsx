@@ -893,6 +893,9 @@ function HomeArticleTile({
     ? urlFor(article.coverImage).width(variant === 'hero' ? 1200 : 760).quality(92).format('webp').url()
     : null
   const isHero = variant === 'hero'
+  const cartierTitle = !isHero && article.slug === 'celebrating-issue-eleven-in-los-angeles-with-cartier'
+    ? title.match(/^(.*?issue eleven) (.+)$/i)
+    : null
 
   return (
     <article
@@ -931,15 +934,19 @@ function HomeArticleTile({
             </span>
           ) : null}
         </div>
-        <Link href={href} className="block min-w-0">
+        <Link href={href} className={`block min-w-0 ${!isHero && article.subcategory ? 'max-md:mt-1' : ''}`}>
           <h2
             className={`max-w-full break-words font-article-title font-bold leading-tight text-black underline-offset-4 transition-opacity group-hover:underline ${
               isHero
                 ? 'line-clamp-2 text-[11px] sm:text-xs md:text-base lg:text-lg'
-                : 'line-clamp-2 text-[15px] max-md:leading-none md:line-clamp-3 md:text-base lg:text-lg'
+                : `text-[15px] max-md:leading-none md:line-clamp-3 md:text-base lg:text-lg ${cartierTitle ? '' : 'max-md:line-clamp-2'}`
             }`}
           >
-            {title}
+            {cartierTitle ? (
+              <>
+                {cartierTitle[1]}<br className="md:hidden" />{' '}{cartierTitle[2]}
+              </>
+            ) : title}
           </h2>
         </Link>
         {article.author?.name?.trim() ? (
