@@ -31,28 +31,30 @@ export function ClickableHeroImage({ src, mobileSrc, fullSrc, alt }: Props) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="article-cover-width block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A1A1A]"
-        aria-label="View image fullscreen"
-      >
-        <div className="relative w-full aspect-3/2 max-md:bg-[#0a0a0a] lg:aspect-video">
-          <picture>
-            <source media="(width < 48rem)" srcSet={mobileSrc} />
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              sizes="100vw"
-              className="object-cover"
-              loading="eager"
-              fetchPriority="high"
-              unoptimized
-            />
-          </picture>
-        </div>
-      </button>
+      <div className="article-cover-width">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A1A1A]"
+          aria-label="View image fullscreen"
+        >
+          <div className="relative w-full aspect-3/2 max-md:bg-[#0a0a0a] lg:aspect-video">
+            <picture>
+              <source media="(width < 48rem)" srcSet={mobileSrc} />
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+                loading="eager"
+                fetchPriority="high"
+                unoptimized
+              />
+            </picture>
+          </div>
+        </button>
+      </div>
 
       {open && (
         <div
